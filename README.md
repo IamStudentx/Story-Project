@@ -51,8 +51,15 @@ Romance is an optional part of the story. If the player chooses to pursue the re
 
 ## Story Flowchart
 
-The following Mermaid flowchart represents the branching structure of the story, including the opening robbery, town exploration, optional romance, sheriff storyline, and possible endings.
-***A PNG OF THIS FLOWCHART WILL BE ADDED TO THE REPOSITORY***
+The following image represents the branching structure of the story, including the opening robbery, town exploration, optional romance, sheriff storyline, and possible endings.
+
+![Dusk to Dawn story flowchart](storyFlowchart.png)
+
+## Play the Story
+
+Open `index.html` in a browser to play. The game uses three buttons to move between scenes and make choices. Refresh the page to start a new run.
+
+The game includes the robbery opening, three town locations, playable blackjack, an optional relationship, the sheriff conspiracy, and three endings. The JavaScript follows a simple location-object and named-function pattern.
 
 flowchart TD
 

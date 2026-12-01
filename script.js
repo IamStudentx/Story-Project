@@ -3,7 +3,6 @@ function chooseOpening(choice) {
     const town = document.getElementById("town");
 
     if (choice === "search") {
-        // This choice adds a small story detail before Scrim reaches DUSK.
         const detail = document.createElement("p");
         detail.textContent = "Scrim searched the bodies quickly. He found a little cash and ammunition, but no sign of what had caused the ambush. He took what he could and rode for DUSK.";
         town.insertBefore(detail, town.querySelector("p"));
