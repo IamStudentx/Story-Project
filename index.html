@@ -41,13 +41,14 @@
                 <li><button type="button" onclick="chooseLocation('doctor')">Visit the doctor's office</button></li>
                 <li><button type="button" onclick="chooseLocation('saloon')">Visit the saloon</button></li>
                 <li><button type="button" onclick="chooseLocation('sheriff')">Visit the sheriff's office</button></li>
+                <li id="continueExploring" hidden><button type="button" onclick="uncoverConspiracy()">Continue exploring DUSK</button></li>
             </ul>
         </section>
 
         <section id="ending" hidden>
             <h2 id="choice-heading">Your choice</h2>
             <p id="choice-message"></p>
-            <p><strong>Your choice will be continued in the final draft.</strong></p>
+            <div id="sceneChoices"></div>
         </section>
     </main>
 
