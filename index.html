@@ -13,21 +13,15 @@
 
         <section id="story">
             <h2>The Robbery</h2>
-
-            <p>The plan was simple. Ride into town, take the money, and be gone before anyone knew what happened.</p>
-
-            <p>But plans have a way of falling apart.</p>
-
-            <p>The first shot came from somewhere behind the bank. Then another. In seconds, the street was filled with gunfire and shouting. Scrim's gang scattered. One by one, the men who had ridden with him fell.</p>
-
-            <p>Randal Scrim, better known as <strong>Scrim Scram</strong>, found himself behind an overturned wagon. His ears rang. Dust and smoke filled the air. He reached for his revolver and checked the street.</p>
-
-            <p>There was no sign of the others. No one was coming to help him.</p>
-
-            <p>He could stay and search the bodies for supplies, or get out before whoever ambushed them came back.</p>
-
-            <button type="button" onclick="chooseOpening('search')">Search the bodies</button>
-            <button type="button" onclick="chooseOpening('leave')">Get out of there</button>
+            <div id="openingStory">
+                <p id="openingText"></p>
+                <button id="openingNext" type="button">Continue</button>
+                <div id="openingChoices" hidden>
+                    <p>He could stay and search the bodies for supplies, or get out before whoever ambushed them came back.</p>
+                    <button type="button" onclick="chooseOpening('search')">Search the bodies</button>
+                    <button type="button" onclick="chooseOpening('leave')">Get out of there</button>
+                </div>
+            </div>
         </section>
 
         <section id="town" hidden>

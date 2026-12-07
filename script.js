@@ -5,6 +5,53 @@ const storyState = {
     sheriffSecret: false
 };
 
+let buttonClickLocked = false;
+
+document.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+
+    if (!button) {
+        return;
+    }
+
+    if (buttonClickLocked) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+    }
+
+    buttonClickLocked = true;
+    window.setTimeout(() => {
+        buttonClickLocked = false;
+    }, 350);
+}, true);
+
+const openingPages = [
+    "The plan was simple. Ride into town, take the money, and be gone before anyone knew what happened.",
+    "But plans have a way of falling apart.",
+    "The first shot came from somewhere behind the bank. Then another. In seconds, the street was filled with gunfire and shouting. Scrim's gang scattered. One by one, the men who had ridden with him fell.",
+    "Randal Scrim, better known as Scrim Scram, found himself behind an overturned wagon. His ears rang. Dust and smoke filled the air. He reached for his revolver and checked the street.",
+    "There was no sign of the others. No one was coming to help him."
+];
+
+let openingPage = 0;
+
+function showOpeningPage() {
+    document.getElementById("openingText").textContent = openingPages[openingPage];
+
+    if (openingPage === openingPages.length - 1) {
+        document.getElementById("openingNext").hidden = true;
+        document.getElementById("openingChoices").hidden = false;
+    }
+}
+
+document.getElementById("openingNext").addEventListener("click", () => {
+    openingPage += 1;
+    showOpeningPage();
+});
+
+showOpeningPage();
+
 function showScene(heading, message, choices) {
     document.getElementById("story").hidden = true;
     document.getElementById("town").hidden = true;
