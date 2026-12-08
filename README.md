@@ -36,6 +36,7 @@ Romance is an optional part of the story. If the player chooses to pursue the re
 - **Player Choices:** Decisions influence how the story unfolds and how characters react.
 - **Sheriff Storyline:** Players can take the sheriff's badge through blackmail or violence, or expose the truth and leave town.
 - **Multiple Endings:** The story has different outcomes depending on the player's decisions and relationships.
+- **Scene Artwork:** Local illustrations automatically change for the open road, DUSK, the doctor, the saloon, the sheriff's office, and the road beyond town.
 
 ### Rules and Navigation
 

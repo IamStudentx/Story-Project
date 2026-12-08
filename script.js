@@ -12,6 +12,34 @@ const state = {
 const storyText = document.getElementById("story-text");
 const choices = document.getElementById("choices");
 const feedback = document.getElementById("feedback");
+const sceneImageElement = document.getElementById("scene-image-element");
+
+const sceneImages = {
+    "open-road": {
+        src: "images/open-road.jpg",
+        alt: "A lone rider on a dusty Western road"
+    },
+    "dusk": {
+        src: "images/town.png",
+        alt: "The desert town of DUSK at sunset"
+    },
+    "doctor": {
+        src: "images/office.png",
+        alt: "A dimly lit doctor's office"
+    },
+    "saloon": {
+        src: "images/saloon.png",
+        alt: "A warm lamp-lit Western saloon"
+    },
+    "sheriff": {
+        src: "images/sheriff.png",
+        alt: "The sheriff's office with his badge on the desk"
+    },
+    "beyond": {
+        src: "images/open-road.jpg",
+        alt: "An empty road stretching beyond DUSK"
+    }
+};
 
 // Update the player information at the top of the screen.
 function updateStatus() {
@@ -30,6 +58,28 @@ function setScene(location, eyebrow, title, subtitle, chapter, storyTitle) {
     document.getElementById("scene-subtitle").textContent = subtitle;
     document.getElementById("chapter-label").textContent = chapter;
     document.getElementById("story-title").textContent = storyTitle;
+
+    const locationKey = location.toLowerCase();
+    let imageKey = "dusk";
+
+    if (locationKey.includes("open road")) imageKey = "open-road";
+    else if (locationKey.includes("doctor")) imageKey = "doctor";
+    else if (locationKey.includes("saloon")) imageKey = "saloon";
+    else if (locationKey.includes("sheriff")) imageKey = "sheriff";
+    else if (locationKey.includes("beyond")) imageKey = "beyond";
+
+    const sceneImage = sceneImages[imageKey];
+    sceneImageElement.alt = sceneImage.alt;
+
+    if (!sceneImageElement.src.endsWith(sceneImage.src)) {
+        sceneImageElement.style.opacity = "0";
+        window.setTimeout(() => {
+            sceneImageElement.src = sceneImage.src;
+            sceneImageElement.onload = () => {
+                sceneImageElement.style.opacity = "1";
+            };
+        }, 180);
+    }
 
     feedback.textContent = "";
 }
