@@ -1,84 +1,139 @@
-* {
-    box-sizing: border-box;
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap');
+
+:root {
+    --ink: #171411;
+    --panel: #211c17;
+    --panel-light: #30271f;
+    --paper: #d6c5a3;
+    --muted: #9c8c72;
+    --gold: #c08b43;
+    --rust: #874b31;
+    --line: rgba(214, 197, 163, 0.2);
 }
+
+* { box-sizing: border-box; }
 
 body {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 16px;
-    line-height: 1.6;
     margin: 0;
-    padding: 32px 20px;
+    min-height: 100vh;
+    color: var(--paper);
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(112, 66, 35, .27), transparent 48%),
+        linear-gradient(135deg, #100e0c, #211a14 55%, #100e0c);
+    font-family: "IM Fell English", Georgia, serif;
 }
 
-main {
-    max-width: 760px;
-    margin: 0 auto;
-}
+button { font: inherit; }
 
-h1,
-h2,
-p {
-    margin-top: 0;
+.dust {
+    position: fixed;
+    pointer-events: none;
+    border-radius: 50%;
+    background: rgba(201, 157, 91, .08);
+    filter: blur(1px);
 }
+.dust-one { width: 340px; height: 340px; top: 8%; left: -180px; }
+.dust-two { width: 420px; height: 420px; right: -230px; bottom: 2%; }
 
-h1, h2 {
-    font-family: Georgia, "Times New Roman", serif;
-}
-
-h1 {
-    margin-bottom: 8px;
-}
-
-h1 + p {
-    margin-bottom: 32px;
-}
-
-h2 {
-    margin-bottom: 16px;
-}
-
-section + section {
-    margin-top: 32px;
-}
-
-p {
-    margin-bottom: 16px;
-}
-
-button {
-    font-size: 14px;
-    padding: 12px 12px;
-}
-
-button + button {
-    margin-left: 8px;
-}
-
-ul {
-    margin: 16px 0 0;
-    padding-left: 24px;
-}
-
-li + li {
-    margin-top: 8px;
-}
-
-li button {
-    min-width: 220px;
-}
-
-#ending {
-    margin-top: 32px;
-}
-
-#sceneChoices {
+.topbar {
+    height: 66px;
+    padding: 0 5vw;
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    background: rgba(12, 10, 8, .75);
+    letter-spacing: 2px;
 }
-
-#sceneChoices button + button {
-    margin-left: 0;
+.brand { font-family: "Special Elite", monospace; font-size: 20px; color: #e0c99e; }
+.brand span { color: var(--gold); font-size: 12px; }
+.topbar-right { display: flex; align-items: center; gap: 22px; color: var(--muted); font: 11px "Special Elite", monospace; }
+.restart-button {
+    border: 1px solid var(--line); color: var(--paper); background: transparent;
+    padding: 8px 12px; cursor: pointer; text-transform: uppercase; font: 10px "Special Elite", monospace;
 }
+.restart-button:hover { border-color: var(--gold); color: var(--gold); }
 
+.game-shell { width: min(1080px, 92vw); margin: 28px auto 24px; }
+.scene-panel {
+    overflow: hidden;
+    border: 1px solid rgba(214, 197, 163, .2);
+    background: rgba(24, 20, 16, .95);
+    box-shadow: 0 20px 70px rgba(0,0,0,.42);
+}
+.scene-image {
+    min-height: 285px;
+    position: relative;
+    display: flex;
+    align-items: end;
+    padding: 34px 5%;
+    background:
+        linear-gradient(0deg, rgba(15,12,9,.96), rgba(15,12,9,.12) 70%),
+        linear-gradient(115deg, rgba(99,55,29,.45), transparent 55%),
+        radial-gradient(ellipse at 72% 35%, #8a5937 0%, #4b3023 34%, #211b17 76%);
+    transition: background .35s ease;
+}
+.scene-image::before {
+    content: "";
+    position: absolute; inset: 0;
+    opacity: .25;
+    background: repeating-linear-gradient(174deg, transparent 0 22px, rgba(0,0,0,.22) 23px 24px);
+}
+.scene-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.42), transparent 75%); }
+.scene-caption { position: relative; z-index: 1; max-width: 700px; }
+.eyebrow { color: var(--gold); font: 11px "Special Elite", monospace; letter-spacing: 2px; }
+.scene-caption h1 { margin: 8px 0 3px; font-size: clamp(38px, 6vw, 64px); font-weight: normal; line-height: 1; }
+.scene-caption p { margin: 10px 0 0; color: #d0b995; font-size: 17px; font-style: italic; }
 
+.game-content { padding: 0 5% 34px; }
+.status-row {
+    display: flex; flex-wrap: wrap; gap: 12px 34px;
+    padding: 17px 0; border-bottom: 1px solid var(--line);
+}
+.status-item { display: flex; gap: 9px; align-items: baseline; }
+.status-label { color: var(--muted); font: 9px "Special Elite", monospace; letter-spacing: 1px; }
+.status-item strong { color: #e0c99e; font-size: 15px; font-weight: normal; }
+
+.story-card { max-width: 850px; margin: 30px auto 0; }
+.story-heading { margin-bottom: 18px; }
+.story-heading h2 { margin: 5px 0 0; font-size: 30px; font-weight: normal; }
+.story-text { color: #d2c3a7; font-size: 18px; line-height: 1.75; }
+.story-text p { margin: 0 0 14px; }
+.choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+.choice-button {
+    padding: 12px 18px; border: 1px solid rgba(192,139,67,.6);
+    background: linear-gradient(#493522, #302318); color: #ead9b8;
+    cursor: pointer; font: 12px "Special Elite", monospace; letter-spacing: .5px;
+    transition: .18s ease;
+}
+.choice-button:hover { background: #65472a; border-color: #e0ae62; transform: translateY(-1px); }
+.choice-button.secondary { background: transparent; border-color: var(--line); color: #c3b397; }
+.choice-button.secondary:hover { border-color: var(--gold); color: #f0d7aa; }
+.feedback { min-height: 22px; margin: 20px auto 0; max-width: 850px; color: var(--gold); font-style: italic; }
+.footer {
+    display: flex; justify-content: space-between; gap: 12px; padding: 15px 4px;
+    color: #776954; font: 9px "Special Elite", monospace; letter-spacing: 1.5px;
+}
+.blackjack-table {
+    margin: 18px 0; padding: 18px; text-align: center;
+    background: radial-gradient(ellipse, #28513c, #123024);
+    border: 5px solid #4c3322; border-radius: 8px;
+}
+.cards { display: flex; justify-content: center; gap: 9px; flex-wrap: wrap; margin: 12px 0; }
+.playing-card {
+    width: 54px; height: 76px; display: grid; place-content: center;
+    background: #eee4d0; color: #211a15; border-radius: 4px;
+    font: 20px Georgia, serif; box-shadow: 0 2px 5px #111;
+}
+.playing-card.red { color: #9d3028; }
+.hand-label { color: #e6d6b6; font: 10px "Special Elite", monospace; letter-spacing: 1px; }
+@media (max-width: 600px) {
+    .topbar { padding: 0 4vw; }
+    .topbar-right { gap: 8px; }
+    .topbar-right > span { display: none; }
+    .scene-image { min-height: 240px; padding: 25px 6%; }
+    .game-content { padding: 0 6% 25px; }
+    .status-row { gap: 10px 18px; }
+    .story-text { font-size: 16px; }
+    .footer { flex-direction: column; }
+}

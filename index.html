@@ -7,43 +7,52 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main>
-        <h1>Dusk to Dawn</h1>
-        <p><em>A Western story</em></p>
+    <div class="dust dust-one"></div>
+    <div class="dust dust-two"></div>
 
-        <section id="story">
-            <h2>The Robbery</h2>
-            <div id="openingStory">
-                <p id="openingText"></p>
-                <button id="openingNext" type="button">Continue</button>
-                <div id="openingChoices" hidden>
-                    <p>He could stay and search the bodies for supplies, or get out before whoever ambushed them came back.</p>
-                    <button type="button" onclick="chooseOpening('search')">Search the bodies</button>
-                    <button type="button" onclick="chooseOpening('leave')">Get out of there</button>
+    <header class="topbar">
+        <div class="brand">DUSK <span>TO</span> DAWN</div>
+        <div class="topbar-right">
+            <span id="location-label">THE OPEN ROAD</span>
+            <button id="restart-button" class="restart-button" type="button">Restart Story</button>
+        </div>
+    </header>
+
+    <main class="game-shell">
+        <section class="scene-panel" id="scene-panel">
+            <div class="scene-image" id="scene-image">
+                <div class="scene-overlay"></div>
+                <div class="scene-caption">
+                    <span class="eyebrow" id="scene-eyebrow">A WESTERN STORY</span>
+                    <h1 id="scene-title">Dusk to Dawn</h1>
+                    <p id="scene-subtitle">Every man has a past. Some towns refuse to let it stay there.</p>
                 </div>
             </div>
+
+            <div class="game-content">
+                <div class="status-row">
+                    <div class="status-item"><span class="status-label">HEALTH</span><strong id="health-value">75</strong></div>
+                    <div class="status-item"><span class="status-label">CASH</span><strong id="cash-value">$20</strong></div>
+                    <div class="status-item"><span class="status-label">REPUTATION</span><strong id="rep-value">Unknown</strong></div>
+                    <div class="status-item"><span class="status-label">COMPANION</span><strong id="companion-value">None</strong></div>
+                </div>
+
+                <article class="story-card">
+                    <div class="story-heading">
+                        <span class="eyebrow" id="chapter-label">CHAPTER ONE</span>
+                        <h2 id="story-title">A Bad Turn</h2>
+                    </div>
+                    <div id="story-text" class="story-text" aria-live="polite"></div>
+                    <div id="choices" class="choices"></div>
+                </article>
+
+                <div id="feedback" class="feedback" aria-live="polite"></div>
+            </div>
         </section>
-
-        <section id="town" hidden>
-            <h2>The Town of DUSK</h2>
-
-            <p>By sundown, Scrim reached DUSK. It was a small town with tired buildings, quiet streets, and people who knew better than to ask too many questions.</p>
-
-            <p>He needed to get his bearings. There were three places worth visiting.</p>
-
-            <ul>
-                <li><button type="button" onclick="chooseLocation('doctor')">Visit the doctor's office</button></li>
-                <li><button type="button" onclick="chooseLocation('saloon')">Visit the saloon</button></li>
-                <li><button type="button" onclick="chooseLocation('sheriff')">Visit the sheriff's office</button></li>
-                <li id="continueExploring" hidden><button type="button" onclick="uncoverConspiracy()">Continue exploring DUSK</button></li>
-            </ul>
-        </section>
-
-        <section id="ending" hidden>
-            <h2 id="choice-heading">Your choice</h2>
-            <p id="choice-message"></p>
-            <div id="sceneChoices"></div>
-        </section>
+        <footer class="footer">
+            <span>DUSK, NEW MEXICO</span>
+            <span>THE NIGHT IS YOUNG. YOUR LUCK MAY NOT BE.</span>
+        </footer>
     </main>
 
     <script src="script.js"></script>
